@@ -1,0 +1,45 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: "listings"
+    label: "Machinery Listings"
+    folder: "src/content/listings"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Machine Name", name: "title", widget: "string" }
+      - { label: "Category", name: "category", widget: "select", options: ["Crane", "TLB", "Excavator", "Water Bowser", "Tipper", "Generator", "Compactor", "Honey Sucker", "Sky Jacker", "Other"] }
+      - { label: "Location (Town)", name: "location", widget: "string" }
+      - { label: "Rate (Pula)", name: "rate", widget: "string", required: false }
+      - { label: "Availability", name: "availability", widget: "select", options: ["Available now", "Booked", "On request"] }
+      - label: "Photos"
+        name: "photos"
+        widget: "list"
+        required: false
+        field: { label: "Image", name: "image", widget: "image" }
+      - { label: "Owner / Contact Name", name: "contact_name", widget: "string", required: false }
+      - { label: "Contact Phone", name: "contact_phone", widget: "string" }
+      - { label: "WhatsApp Link (optional)", name: "whatsapp", widget: "string", required: false }
+      - { label: "Details / Specs", name: "body", widget: "markdown", required: false }
+
+  - name: "site"
+    label: "Site Settings"
+    files:
+      - label: "General"
+        name: "general"
+        file: "src/content/site/general.json"
+        fields:
+          - { label: "Company Name", name: "companyName", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "Primary Phone", name: "phonePrimary", widget: "string" }
+          - { label: "Secondary Phone", name: "phoneSecondary", widget: "string", required: false }
+          - { label: "Email", name: "email", widget: "string", required: false }
+          - { label: "Base Town", name: "baseTown", widget: "string", required: false }
+          - { label: "WhatsApp Number (digits only)", name: "whatsDigits", widget: "string", required: false }

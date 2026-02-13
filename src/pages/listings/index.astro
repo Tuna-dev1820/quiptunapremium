@@ -1,0 +1,93 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const all = (await getCollection("listings"))
+  .sort((a,b) => (a.data.title ?? "").localeCompare(b.data.title ?? ""));
+const categories = Array.from(new Set(all.map(x => x.data.category))).sort();
+const locations = Array.from(new Set(all.map(x => x.data.location))).sort();
+---
+<BaseLayout title="Quiptuna | Listings" description="Browse machinery listings in Botswana">
+  <h2 class="sectionTitle">Machinery Listings (Botswana)</h2>
+
+  <div class="card">
+    <div class="filters">
+      <input id="q" class="input" placeholder="Search (e.g. crane, bowser, 20t)..." />
+      <select id="cat">
+        <option value="">All categories</option>
+        {categories.map(c => <option value={c}>{c}</option>)}
+      </select>
+      <select id="loc">
+        <option value="">All locations</option>
+        {locations.map(l => <option value={l}>{l}</option>)}
+      </select>
+      <select id="avail">
+        <option value="">Any availability</option>
+        <option value="Available now">Available now</option>
+        <option value="Booked">Booked</option>
+        <option value="On request">On request</option>
+      </select>
+      <button id="clear" class="btn">Clear</button>
+    </div>
+    <div class="small" style="margin-top:10px">Tip: owners/admin can update listings via <strong>/admin</strong>.</div>
+  </div>
+
+  <div id="grid" class="listings" style="margin-top:14px">
+    {all.map((item, idx) => (
+      <a class="card listingCard"
+         href={`/listings/${item.slug}/`}
+         data-title={item.data.title.toLowerCase()}
+         data-category={item.data.category}
+         data-location={item.data.location}
+         data-availability={item.data.availability}>
+        <span class={`tagCorner ${idx % 2 === 0 ? "purple" : "orange"}`}>{item.data.category}</span>
+        <span class="quickActions" aria-hidden="true">
+          <span class="qbtn" title="Open">↗</span>
+        </span>
+
+        <div class="thumb">
+          {item.data.photos?.[0]?.image ? <img src={item.data.photos[0].image} alt={item.data.title} loading="lazy" /> : <span>No photo yet</span>}
+        </div>
+
+        <div class="meta">
+          <div>
+            <div class="title">{item.data.title}</div>
+            <div class="sub">{item.data.location} • {item.data.availability}</div>
+          </div>
+          <div class="row">
+            {item.data.rate ? <span class="pill">Rate: <strong>{item.data.rate}</strong></span> : <span class="pill"><strong>Request rate</strong></span>}
+          </div>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <script is:inline>
+    const q = document.getElementById('q');
+    const cat = document.getElementById('cat');
+    const loc = document.getElementById('loc');
+    const avail = document.getElementById('avail');
+    const clear = document.getElementById('clear');
+    const cards = Array.from(document.querySelectorAll('.listingCard'));
+
+    function apply(){
+      const term = (q.value || '').trim().toLowerCase();
+      const c = cat.value;
+      const l = loc.value;
+      const a = avail.value;
+
+      for (const el of cards){
+        const ok =
+          (!term || el.dataset.title.includes(term)) &&
+          (!c || el.dataset.category === c) &&
+          (!l || el.dataset.location === l) &&
+          (!a || el.dataset.availability === a);
+
+        el.style.display = ok ? '' : 'none';
+      }
+    }
+    [q,cat,loc,avail].forEach(x => x.addEventListener('input', apply));
+    clear.addEventListener('click', () => { q.value=''; cat.value=''; loc.value=''; avail.value=''; apply(); });
+    apply();
+  </script>
+</BaseLayout>

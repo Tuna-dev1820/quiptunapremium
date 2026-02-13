@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import general from "../../content/site/general.json";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const listings = await getCollection("listings");
+  return listings.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const wa = entry.data.whatsapp || (general.whatsDigits ? `https://wa.me/${general.whatsDigits}` : null);
+const phone = entry.data.contact_phone;
+const title = `${entry.data.title} | ${general.companyName}`;
+---
+<BaseLayout title={title} description={`${entry.data.category} • ${entry.data.location}`}>
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <h2 style="margin:0">{entry.data.title}</h2>
+        <div class="small">{entry.data.category} • {entry.data.location}</div>
+        <div class="row" style="margin-top:10px">
+          <span class="pill">Availability: <strong>{entry.data.availability}</strong></span>
+          {entry.data.rate ? <span class="pill">Rate: <strong>{entry.data.rate}</strong></span> : null}
+        </div>
+      </div>
+      <div class="row">
+        <a class="btn" href="/listings/">← Back</a>
+        <a class="btn primary" href={`tel:${phone}`}>Call</a>
+        {wa ? <a class="btn whatsapp" href={wa} target="_blank" rel="noreferrer">WhatsApp</a> : null}
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:14px">
+      <div class="card" style="grid-column: span 7">
+        <div class="thumb" style="height:320px">
+          {entry.data.photos?.[0]?.image ? <img src={entry.data.photos[0].image} alt={entry.data.title} loading="lazy" /> : <span>No photo yet</span>}
+        </div>
+        {entry.data.photos && entry.data.photos.length > 1 ? (
+          <div class="row" style="margin-top:10px;flex-wrap:wrap">
+            {entry.data.photos.slice(1).map(p => (
+              <div class="thumb" style="width:120px;height:90px">
+                <img src={p.image} alt="Photo" loading="lazy" />
+              </div>
+            ))}
+          </div>
+        ) : null}
+      </div>
+      <div class="card" style="grid-column: span 5">
+        <h3 style="margin-top:0">Owner contact</h3>
+        <div class="row">
+          {entry.data.contact_name ? <span class="pill">Name: <strong>{entry.data.contact_name}</strong></span> : null}
+          <span class="pill">Phone: <strong>{entry.data.contact_phone}</strong></span>
+        </div>
+        <div style="margin-top:12px" class="small">
+          Tip: confirm pricing, mobilisation, operator, fuel policy, and minimum hire period directly with the owner.
+        </div>
+        <h3 style="margin-top:18px">Details</h3>
+        <div class="small"><slot /></div>
+      </div>
+    </div>
+  </div>
+
+  <article class="card" style="margin-top:14px">
+    <h3 style="margin-top:0">Specs / notes</h3>
+    <div class="small">
+      {entry.body ? <div set:html={entry.body} /> : <div>No additional details provided.</div>}
+    </div>
+  </article>
+</BaseLayout>

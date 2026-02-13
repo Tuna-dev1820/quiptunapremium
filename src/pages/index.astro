@@ -1,0 +1,137 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import general from "../content/site/general.json";
+import { getCollection } from "astro:content";
+
+const listings = (await getCollection("listings")).slice(0, 6);
+const waLink = general.whatsDigits ? `https://wa.me/${general.whatsDigits}?text=${encodeURIComponent("Hi Quiptuna, I need help sourcing equipment. My location is ____ and I need ____.")}` : null;
+---
+<BaseLayout title={`${general.companyName} | Home`} description={general.tagline}>
+
+  <section class="heroWrap">
+    <div class="heroGrid">
+      <div class="hero">
+        <span class="kicker">🛠️ <b>Corporate industrial</b> • Verified coordination • Botswana-first</span>
+        <h1>Heavy equipment sourcing — presented professionally, built for results.</h1>
+        <p>
+          Browse machinery listings, filter by category and location, and contact owners directly.
+          If you can’t find what you need, Quiptuna helps coordinate sourcing through a trusted process.
+        </p>
+
+        <div class="heroActions">
+          <a class="btn accent" href="/listings/">Browse listings</a>
+          <a class="btn primary" href="/about/">How it works</a>
+          <a class="btn" href="/admin/">Owners portal</a>
+          {waLink ? <a class="btn whatsapp" href={waLink} target="_blank" rel="noreferrer">Request equipment</a> : null}
+        </div>
+
+        <div class="chips">
+          <span class="chip">📍 <strong>Botswana</strong> coverage</span>
+          <span class="chip">⚡ Typical response <strong>same day</strong></span>
+          <span class="chip">🧾 Listings with <strong>clear contacts</strong></span>
+        </div>
+      </div>
+
+      <aside class="heroPanel" aria-label="Highlights">
+        <div>
+          <div class="panelTitle">Corporate-grade marketplace</div>
+          <div class="panelSub">
+            Built to feel like an established engineering platform — not classifieds. Clear structure, strong visuals, fast contact.
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="n">/admin</div>
+              <div class="l">Owners update listings</div>
+            </div>
+            <div class="stat">
+              <div class="n">Call + WA</div>
+              <div class="l">Direct contact buttons</div>
+            </div>
+            <div class="stat">
+              <div class="n">Filters</div>
+              <div class="l">Category & location search</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="small" style="opacity:.95">
+          Tip: start with 10–20 listings across major towns to build credibility fast.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="card" style="grid-column: span 4">
+      <h3>Authority & clarity</h3>
+      <div class="small">Premium presentation, trust signals, and clear owner contact information.</div>
+    </div>
+    <div class="card" style="grid-column: span 4">
+      <h3>Industrial coverage</h3>
+      <div class="small">Construction • mining support • water • waste • logistics • maintenance.</div>
+    </div>
+    <div class="card" style="grid-column: span 4">
+      <h3>Company-grade structure</h3>
+      <div class="small">A proper platform feel: navigation, sections, and corporate layout — not a classifieds page.</div>
+    </div>
+  </div>
+
+  <h2 class="sectionTitle">Equipment categories</h2>
+  <div class="grid">
+    {["Cranes","Excavators","TLBs","Water bowsers","Tippers","Generators","Compactors","Honey suckers","Sky jackers"].map((c) => (
+      <div class="card" style="grid-column: span 4">
+        <h3>{c}</h3>
+        <div class="small">Request availability and rates directly from owners.</div>
+      </div>
+    ))}
+  </div>
+
+  <h2 class="sectionTitle">How sourcing works</h2>
+  <div class="grid">
+    <div class="card" style="grid-column: span 4">
+      <h3>1) Browse or request</h3>
+      <div class="small">Browse listings, or send a request with location, machine type, duration and start date.</div>
+    </div>
+    <div class="card" style="grid-column: span 4">
+      <h3>2) Confirm owner terms</h3>
+      <div class="small">Confirm mobilisation, operator, fuel policy, minimum hire period and quotation.</div>
+    </div>
+    <div class="card" style="grid-column: span 4">
+      <h3>3) Execute with confidence</h3>
+      <div class="small">Proceed with clear agreement. Keep communication on-call / WhatsApp for speed.</div>
+    </div>
+  </div>
+
+  <h2 class="sectionTitle">Latest listings</h2>
+  <div class="listings">
+    {listings.map((item, idx) => (
+      <a class="card listingCard" href={`/listings/${item.slug}/`}>
+        <span class={`tagCorner ${idx % 2 === 0 ? "purple" : "orange"}`}>{item.data.category}</span>
+        <span class="quickActions" aria-hidden="true">
+          <span class="qbtn" title="Open">↗</span>
+        </span>
+
+        <div class="thumb">
+          {item.data.photos?.[0]?.image ? <img src={item.data.photos[0].image} alt={item.data.title} loading="lazy" /> : <span>No photo yet</span>}
+        </div>
+
+        <div class="meta">
+          <div>
+            <div class="title">{item.data.title}</div>
+            <div class="sub">{item.data.location} • {item.data.availability}</div>
+          </div>
+          <div class="row">
+            {item.data.rate ? <span class="pill">Rate: <strong>{item.data.rate}</strong></span> : <span class="pill"><strong>Request rate</strong></span>}
+          </div>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <div class="row" style="margin-top:14px">
+    <a class="btn accent" href="/listings/">View all listings</a>
+    <a class="btn primary" href="/admin/">Add a listing</a>
+  </div>
+
+</BaseLayout>

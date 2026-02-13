@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import general from "../content/site/general.json";
+const waLink = general.whatsDigits ? `https://wa.me/${general.whatsDigits}?text=${encodeURIComponent("Hi Quiptuna, please assist with equipment sourcing. My location is ____ and I need ____.")}` : null;
+---
+<BaseLayout title={`${general.companyName} | About`} description={general.tagline}>
+  <h2 class="sectionTitle">About {general.companyName}</h2>
+
+  <div class="card">
+    <p class="small" style="margin-top:0">
+      {general.companyName} is a coordination and machinery listings platform built for Botswana’s industrial market.
+      Our goal is simple: make equipment sourcing faster, clearer, and more professional — for both clients and equipment owners.
+    </p>
+
+    <div class="row" style="margin-top:10px">
+      <span class="pill">📞 <strong>{general.phonePrimary}</strong></span>
+      {general.phoneSecondary ? <span class="pill">📞 <strong>{general.phoneSecondary}</strong></span> : null}
+      {waLink ? <a class="pill" href={waLink} target="_blank" rel="noreferrer">💬 <strong>Request equipment</strong></a> : null}
+    </div>
+  </div>
+
+  <h2 class="sectionTitle">Why it feels corporate</h2>
+  <div class="grid">
+    <div class="card" style="grid-column: span 4">
+      <h3>Professional presentation</h3>
+      <div class="small">Listings are structured to look and feel like an established engineering platform.</div>
+    </div>
+    <div class="card" style="grid-column: span 4">
+      <h3>Fast contact</h3>
+      <div class="small">Direct Call + WhatsApp buttons to reduce delays and speed up sourcing.</div>
+    </div>
+    <div class="card" style="grid-column: span 4">
+      <h3>Clear responsibility</h3>
+      <div class="small">Quiptuna coordinates and lists — owners confirm pricing, terms, availability and execution.</div>
+    </div>
+  </div>
+
+  <h2 class="sectionTitle">How it works</h2>
+  <div class="grid">
+    <div class="card" style="grid-column: span 4">
+      <h3>1) Browse & filter</h3>
+      <div class="small">Use categories, town/location, and availability filters to find suitable machinery.</div>
+    </div>
+    <div class="card" style="grid-column: span 4">
+      <h3>2) Confirm owner terms</h3>
+      <div class="small">Confirm mobilisation, operator, fuel policy, minimum hire period and quotation.</div>
+    </div>
+    <div class="card" style="grid-column: span 4">
+      <h3>3) Book & execute</h3>
+      <div class="small">Proceed with clear agreement and fast communication for delivery and operations.</div>
+    </div>
+  </div>
+
+  <h2 class="sectionTitle">Owners portal</h2>
+  <div class="card">
+    <div class="small">
+      Owners/admin can add or update listings through <strong>/admin</strong>. It takes minutes to publish a machine with photos and contact details.
+    </div>
+    <div class="row" style="margin-top:12px">
+      <a class="btn primary" href="/admin/">Open owners portal</a>
+      <a class="btn accent" href="/listings/">Browse listings</a>
+    </div>
+  </div>
+</BaseLayout>

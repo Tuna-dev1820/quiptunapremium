@@ -1,0 +1,89 @@
+---
+import general from "../content/site/general.json";
+const { companyName, tagline, phonePrimary, phoneSecondary, baseTown, whatsDigits } = general;
+const waLink = whatsDigits ? `https://wa.me/${whatsDigits}` : null;
+const title = Astro.props.title ?? `${companyName} | Machinery Listings`;
+const description = Astro.props.description ?? tagline;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/favicon-32.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#050714">
+
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="navBar">
+        <a class="brand" href="/">
+          <img class="brandLogo" src="/assets/quiptuna-logo.png" alt="Quiptuna logo" />
+          <div class="brandText">
+            <div class="name">{companyName}</div>
+            <div class="tag">{tagline}</div>
+          </div>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="/listings/">Listings</a>
+          <a href="/about/">About</a>
+          <a href="/admin/">Owners</a>
+        </nav>
+
+        <div class="row">
+          <span class="badge">📍 {baseTown || "Botswana"} • 📞 {phonePrimary}</span>
+          <a class="btn accent" href="/listings/">Browse</a>
+          {waLink ? <a class="btn whatsapp" href={waLink} target="_blank" rel="noreferrer">WhatsApp</a> : null}
+        </div>
+      </header>
+
+      <main><slot /></main>
+
+      <footer class="footer">
+        <div class="footerTop">
+          <div>
+            <div style="font-weight:950; font-size:14px; color: var(--text)">{companyName}</div>
+            <div class="small" style="margin-top:6px">{tagline}</div>
+
+            <div class="disclaimer">
+              <strong>Disclaimer:</strong> {companyName} is a coordination and listing platform. We do not guarantee availability, pricing, or performance of third-party equipment. Advise: confirm mobilisation, operator, fuel policy, and minimum hire terms directly with the owner before committing.
+            </div>
+          </div>
+
+          <div class="footerCols">
+            <div class="footerCol">
+              <div class="h">Explore</div>
+              <a class="l" href="/">Home</a>
+              <a class="l" href="/listings/">Listings</a>
+              <a class="l" href="/about/">How it works</a>
+            </div>
+            <div class="footerCol">
+              <div class="h">Owners</div>
+              <a class="l" href="/admin/">Owner/Admin login</a>
+              <span class="l">Add listings in minutes</span>
+            </div>
+            <div class="footerCol">
+              <div class="h">Contact</div>
+              <span class="l">📞 {phonePrimary}{phoneSecondary ? ` / ${phoneSecondary}` : ""}</span>
+              {waLink ? <a class="l" href={waLink} target="_blank" rel="noreferrer">💬 WhatsApp</a> : null}
+              <span class="l">📍 {baseTown || "Botswana"}</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px" class="small">
+          © {new Date().getFullYear()} {companyName}. All rights reserved.
+        </div>
+      </footer>
+    </div>
+
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  </body>
+</html>
